@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/fix-module-attr.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

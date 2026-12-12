@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { initDb, persistNow } from './lib/db';
+import { initDb, persistNow, isPersistent } from './lib/db';
 import { ToastHost } from './components/ui';
 import Overview from './pages/Overview';
 import Ledger from './pages/Ledger';
@@ -48,10 +48,14 @@ export default function App() {
   const [route, setRoute] = useState(currentRoute);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
+  const [persistent, setPersistent] = useState(true);
 
   useEffect(() => {
     initDb()
-      .then(() => setReady(true))
+      .then(() => {
+        setPersistent(isPersistent());
+        setReady(true);
+      })
       .catch((err) => setError(err.message || String(err)));
   }, []);
 
@@ -137,6 +141,11 @@ export default function App() {
             </div>
           </header>
           <div className="view">
+            {!persistent ? (
+              <div className="warn-line" style={{ marginBottom: 16 }}>
+                当前浏览器不允许本地存储，数据只保存在内存中，关闭页面后会丢失。建议用内网 http 方式打开，或在「设置」页及时导出备份。
+              </div>
+            ) : null}
             <Page />
           </div>
         </main>

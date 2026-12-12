@@ -97,6 +97,7 @@ let SQL = null;
 let database = null;
 let initPromise = null;
 let idbPromise = null;
+let idbUsable = false;
 let persistTimer = null;
 
 /* ------------------------------ IndexedDB ------------------------------ */
@@ -104,16 +105,26 @@ let persistTimer = null;
 function openIdb() {
   if (!idbPromise) {
     idbPromise = new Promise((resolve) => {
-      // 某些环境（file:// 协议、隐私模式）IndexedDB 不可用，降级为纯内存运行
+      let settled = false;
+      const done = (value) => {
+        if (settled) return;
+        settled = true;
+        resolve(value);
+      };
+      // 某些环境（file:// 协议、隐私模式）IndexedDB 打开后既不成功也不报错，
+      // 给一个超时兜底，降级为纯内存运行，避免页面一直卡在加载中。
+      const timer = setTimeout(() => done(null), 3000);
       if (typeof indexedDB === 'undefined') {
-        resolve(null);
+        clearTimeout(timer);
+        done(null);
         return;
       }
       let req;
       try {
         req = indexedDB.open(IDB_NAME, 1);
       } catch (err) {
-        resolve(null);
+        clearTimeout(timer);
+        done(null);
         return;
       }
       req.onupgradeneeded = () => {
@@ -122,9 +133,19 @@ function openIdb() {
           idb.createObjectStore(IDB_STORE);
         }
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
-      req.onblocked = () => resolve(null);
+      req.onsuccess = () => {
+        clearTimeout(timer);
+        idbUsable = true;
+        done(req.result);
+      };
+      req.onerror = () => {
+        clearTimeout(timer);
+        done(null);
+      };
+      req.onblocked = () => {
+        clearTimeout(timer);
+        done(null);
+      };
     });
   }
   return idbPromise;
@@ -241,22 +262,48 @@ export async function replaceDatabase(bytes) {
 }
 
 /** 底层 sql.js Database 实例，调试用 */
+/** 当前是否能把数据持久化到浏览器 IndexedDB（file:// 下可能不可用） */
+export function isPersistent() {
+  return idbUsable;
+}
+
 export function getDb() {
   return database;
 }
 
 /* -------------------------------- 初始化 -------------------------------- */
 
+/** 把内联的 data: URL 或普通 URL 都转成字节，file:// 双击时不依赖任何网络请求 */
+function dataUrlToBytes(url) {
+  const comma = url.indexOf(',');
+  if (comma < 0) throw new Error('无效的内联资源');
+  const meta = url.slice(0, comma);
+  const payload = url.slice(comma + 1);
+  if (meta.includes(';base64')) {
+    const binary = atob(payload);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  const decoded = decodeURIComponent(payload);
+  const bytes = new Uint8Array(decoded.length);
+  for (let i = 0; i < decoded.length; i += 1) bytes[i] = decoded.charCodeAt(i);
+  return bytes;
+}
+
+async function loadAssetBytes(url) {
+  if (url.startsWith('data:')) return dataUrlToBytes(url);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`资源加载失败：${url}（HTTP ${res.status}）`);
+  return new Uint8Array(await res.arrayBuffer());
+}
+
 async function doInit() {
-  SQL = await initSqlJs({ locateFile: () => wasmUrl });
+  SQL = await initSqlJs({ wasmBinary: await loadAssetBytes(wasmUrl) });
 
   let bytes = await readStoredBytes();
   if (!bytes) {
-    const res = await fetch(SEED_DB_URL);
-    if (!res.ok) {
-      throw new Error(`初始数据库加载失败：${SEED_DB_URL}（HTTP ${res.status}）`);
-    }
-    bytes = new Uint8Array(await res.arrayBuffer());
+    bytes = await loadAssetBytes(SEED_DB_URL);
     await writeStoredBytes(bytes);
   }
 
