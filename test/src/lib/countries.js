@@ -1,0 +1,66 @@
+/** ISO 3166-1 alpha-3 国家/地区代码 → 中文名称（报关单标准码） */
+export const COUNTRY_NAMES = {
+  CHN: '中国', HKG: '中国香港', MAC: '中国澳门', TWN: '中国台湾',
+  JPN: '日本', KOR: '韩国', PRK: '朝鲜', MNG: '蒙古',
+  USA: '美国', CAN: '加拿大', MEX: '墨西哥',
+  DEU: '德国', FRA: '法国', ITA: '意大利', ESP: '西班牙', PRT: '葡萄牙',
+  GBR: '英国', IRL: '爱尔兰', NLD: '荷兰', BEL: '比利时', LUX: '卢森堡',
+  CHE: '瑞士', AUT: '奥地利', SWE: '瑞典', NOR: '挪威', DNK: '丹麦',
+  FIN: '芬兰', ISL: '冰岛', POL: '波兰', CZE: '捷克', SVK: '斯洛伐克',
+  HUN: '匈牙利', ROU: '罗马尼亚', BGR: '保加利亚', GRC: '希腊',
+  HRV: '克罗地亚', SVN: '斯洛文尼亚', SRB: '塞尔维亚', BIH: '波黑',
+  ALB: '阿尔巴尼亚', MKD: '北马其顿', EST: '爱沙尼亚', LVA: '拉脱维亚',
+  LTU: '立陶宛', UKR: '乌克兰', BLR: '白俄罗斯', RUS: '俄罗斯',
+  MLT: '马耳他', CYP: '塞浦路斯', ISR: '以色列', TUR: '土耳其',
+  SAU: '沙特阿拉伯', ARE: '阿联酋', QAT: '卡塔尔', KWT: '科威特',
+  OMN: '阿曼', BHR: '巴林', JOR: '约旦', LBN: '黎巴嫩', IRQ: '伊拉克',
+  IRN: '伊朗', PAK: '巴基斯坦', IND: '印度', BGD: '孟加拉国',
+  LKA: '斯里兰卡', NPL: '尼泊尔', KHM: '柬埔寨', LAO: '老挝',
+  MMR: '缅甸', THA: '泰国', VNM: '越南', MYS: '马来西亚',
+  SGP: '新加坡', IDN: '印度尼西亚', PHL: '菲律宾', BRN: '文莱',
+  AUS: '澳大利亚', NZL: '新西兰', FJI: '斐济',
+  BRA: '巴西', ARG: '阿根廷', CHL: '智利', PER: '秘鲁', COL: '哥伦比亚',
+  VEN: '委内瑞拉', ECU: '厄瓜多尔', URY: '乌拉圭', PRY: '巴拉圭',
+  BOL: '玻利维亚', CRI: '哥斯达黎加', PAN: '巴拿马', GTM: '危地马拉',
+  SLV: '萨尔瓦多', HND: '洪都拉斯', NIC: '尼加拉瓜', DOM: '多米尼加',
+  CUB: '古巴', JAM: '牙买加', TTO: '特立尼达和多巴哥',
+  ZAF: '南非', EGY: '埃及', MAR: '摩洛哥', TUN: '突尼斯', DZA: '阿尔及利亚',
+  LBY: '利比亚', NGA: '尼日利亚', GHA: '加纳', KEN: '肯尼亚',
+  ETH: '埃塞俄比亚', TZA: '坦桑尼亚', UGA: '乌干达', MOZ: '莫桑比克',
+  ZMB: '赞比亚', ZWE: '津巴布韦', MDG: '马达加斯加', MUS: '毛里求斯',
+  SEN: '塞内加尔', CIV: '科特迪瓦', CMR: '喀麦隆', AGO: '安哥拉',
+  SDN: '苏丹', SOM: '索马里', RWA: '卢旺达', BWA: '博茨瓦纳',
+  NAM: '纳米比亚', MWI: '马拉维', COD: '刚果（金）', COG: '刚果（布）',
+  GAB: '加蓬', BEN: '贝宁', TGO: '多哥', BFA: '布基纳法索', MLI: '马里',
+  NER: '尼日尔', TCD: '乍得', GIN: '几内亚', SLE: '塞拉利昂',
+  LBR: '利比里亚', GMB: '冈比亚', GNB: '几内亚比绍', MRT: '毛里塔尼亚',
+  KAZ: '哈萨克斯坦', UZB: '乌兹别克斯坦', TKM: '土库曼斯坦',
+  KGZ: '吉尔吉斯斯坦', TJK: '塔吉克斯坦', AZE: '阿塞拜疆',
+  ARM: '亚美尼亚', GEO: '格鲁吉亚', AFG: '阿富汗', SYR: '叙利亚',
+  YEM: '也门', PSE: '巴勒斯坦', KSA: '沙特阿拉伯',
+  BHS: '巴哈马', BRB: '巴巴多斯', BLZ: '伯利兹', GUY: '圭亚那',
+  SUR: '苏里南', HTI: '海地', PRI: '波多黎各', GRD: '格林纳达',
+  VUT: '瓦努阿图', PNG: '巴布亚新几内亚', SLB: '所罗门群岛',
+  WSM: '萨摩亚', TON: '汤加', KIR: '基里巴斯', MDV: '马尔代夫',
+  BTN: '不丹', LSO: '莱索托', SWZ: '斯威士兰', ERI: '厄立特里亚',
+  DJI: '吉布提', CPV: '佛得角', STP: '圣多美和普林西比',
+  SYC: '塞舌尔', COM: '科摩罗', ANT: '荷属安的列斯', ABW: '阿鲁巴',
+  BMU: '百慕大', CYM: '开曼群岛', VGB: '英属维尔京群岛',
+  IMN: '马恩岛', GIB: '直布罗陀', FRO: '法罗群岛', GRL: '格陵兰',
+  NCL: '新喀里多尼亚', PYF: '法属波利尼西亚', GUM: '关岛',
+  MHL: '马绍尔群岛', FSM: '密克罗尼西亚', PLW: '帕劳', NRU: '瑙鲁',
+  TUV: '图瓦卢', COK: '库克群岛', NIU: '纽埃', AIA: '安圭拉',
+  MSR: '蒙特塞拉特', TCA: '特克斯和凯科斯群岛', VIR: '美属维尔京群岛',
+  ASM: '美属萨摩亚', MNP: '北马里亚纳群岛', REU: '留尼汪',
+  GLP: '瓜德罗普', MTQ: '马提尼克', GUF: '法属圭亚那', MYT: '马约特',
+  SPM: '圣皮埃尔和密克隆', WLF: '瓦利斯和富图纳', SHN: '圣赫勒拿',
+};
+
+export function countryName(code) {
+  if (code == null) return null;
+  const text = String(code).replace(/\u3000/g, ' ').trim();
+  if (!text) return null;
+  const key = text.toUpperCase();
+  if (/^[A-Z]{2,3}$/.test(key)) return COUNTRY_NAMES[key] || key;
+  return text;
+}
